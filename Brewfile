@@ -16,6 +16,7 @@ brew "bat"
 
 # Editor
 brew "neovim"
+brew "tree-sitter-cli"
 brew "ripgrep"
 brew "fd"
 
