@@ -53,7 +53,7 @@ cursor-style-blink = false
 # contains spaces -> Ghostty runs it via /bin/sh -c; the inner zsh -l
 # loads the login env so Homebrew's tmux is on PATH
 # ============================================================
-command = /bin/zsh -l -c "tmux attach || tmux"
+initial-command = /bin/zsh -l -c "tmux attach || tmux"
 
 # shell integration can't be auto-injected through tmux; detect is harmless
 # and still covers plain-zsh surfaces (e.g. a window run without tmux)
