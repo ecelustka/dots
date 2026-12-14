@@ -50,10 +50,13 @@ cursor-style-blink = false
 
 # ============================================================
 # Shell  (tmux wrapper, ~ Alacritty terminal.shell)
-# contains spaces -> Ghostty runs it via /bin/sh -c; the inner zsh -l
+# Every surface (window, tab, split) runs tmux. The script reattaches to a
+# session nobody is viewing, else starts a new one, so a split never mirrors
+# its neighbour (that broke terminal-browser's Ghostty split).
+# contains spaces -> Ghostty runs it via /bin/sh -c, which expands ~; zsh -l
 # loads the login env so Homebrew's tmux is on PATH
 # ============================================================
-initial-command = /bin/zsh -l -c "tmux attach || tmux"
+command = /bin/zsh -l ~/.config/tmux/scripts/ghostty-tmux.sh
 
 # shell integration can't be auto-injected through tmux; detect is harmless
 # and still covers plain-zsh surfaces (e.g. a window run without tmux)
