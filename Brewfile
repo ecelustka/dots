@@ -1,6 +1,7 @@
 tap "jandedobbeleer/oh-my-posh"
 
 # Terminal
+cask "rex-app", args: { adopt: true }
 cask "ghostty"
 cask "font-victor-mono-nerd-font"
 brew "tmux"

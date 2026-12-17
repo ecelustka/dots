@@ -1,10 +1,20 @@
 #!/usr/bin/env bash
-# Symlink every config in this repo to where its tool reads it.
+# Install Rex and symlink every config in this repo to where its tool reads it.
 # Safe to run again: correct links are skipped, real files are moved to <file>.backup first.
 set -euo pipefail
 
 DOTS="$(cd "$(dirname "$0")" && pwd)"
 LIB="$HOME/Library/Application Support"
+
+# Rex is the main terminal. --adopt takes over a Rex.app that was installed by hand
+# instead of failing on it or replacing it.
+if ! command -v brew >/dev/null; then
+  echo "skipped Rex: Homebrew is not installed"
+elif brew list --cask rex-app >/dev/null 2>&1; then
+  echo "ok      rex-app"
+elif ! brew install --cask --adopt rex-app; then
+  echo "failed  rex-app, linking configs anyway" >&2
+fi
 
 # repo path -> target path
 links=(
@@ -17,6 +27,7 @@ links=(
   "git/ignore|$HOME/.config/git/ignore"
   "delta/catppuccin.gitconfig|$HOME/.config/delta/catppuccin.gitconfig"
   "ghostty/config|$HOME/.config/ghostty/config"
+  "rex/init.lua|$HOME/.config/rex/init.lua"
   "lazygit/config.yml|$LIB/lazygit/config.yml"
   "gh/config.yml|$HOME/.config/gh/config.yml"
   "atuin/config.toml|$HOME/.config/atuin/config.toml"
